@@ -18,27 +18,39 @@
 <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=4">
+<link rel="stylesheet" href="estilos.css?v=5">
 <script src="tema.js?v=3"></script>
 </head>
 <body>
-<header class="fila">
+<header>
   <button id="tema" type="button" hidden>
     <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
     <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
   </button>
   <h1>Bernie Jimenez</h1>
+  <div class="presentacion">
   <div>
     <p class="intro">Soy analista de datos y vivo en Santo Domingo. Trabajo sobre todo con Python, SQL Server y Power BI. También desarrollo Columnia, una aplicación de escritorio para limpiar archivos de datos.</p>
     <p>Estudio Ingeniería en Sistemas y Computación en la Universidad Dominicana O&amp;M. Busco una pasantía o un primer empleo en análisis de datos o BI en República Dominicana.</p>
+  </div>
+  <div class="contacto">
     <p><a href="mailto:berniejimenez493@gmail.com">berniejimenez493@gmail.com</a><br><a href="https://github.com/BernieJimenez">github.com/BernieJimenez</a><br><a href="https://www.linkedin.com/in/bernie-jimenez-bueno-37199a36a">LinkedIn</a></p>
+  </div>
   </div>
 </header>
 
 <main>
-  <article class="fila">
+  <nav aria-label="Proyectos">
+    <ul class="indice">
+      <li><a href="#columnia">Columnia</a><span>Aplicación de escritorio para limpiar archivos de datos</span></li>
+      <li><a href="#remesas">Remesas del Banco Central</a><span>US$ 11,866 millones en 2025, un 9.3 % más que en 2024</span></li>
+      <li><a href="#ventas">Ventas de una tienda online</a><span>Dos de los cinco productos con más ventas eran casi todo devoluciones</span></li>
+      <li><a href="#loto">Loto + Más</a><span>12 métodos para predecir la lotería; ninguno se distingue del azar</span></li>
+    </ul>
+  </nav>
+  <article class="fila" id="columnia">
+    <h2>Columnia</h2>
     <div class="datos">
-      <h2>Columnia</h2>
       <p>2026, en desarrollo</p>
       <p>Rust, Tauri, React, TypeScript, Polars, DuckDB</p>
       <p><a href="https://github.com/BernieJimenez/Columnia">Código</a><br><a href="https://github.com/BernieJimenez/Columnia/blob/master/docs/explanation/local-first-architecture.md">Cómo está construida</a></p>
@@ -54,16 +66,16 @@
       </figure>
       <p>Al exportar puede escribir un archivo, preparar un modelo para Power BI o cargar en SQL Server, y avisa si detecta datos personales.</p>
       <figure class="solo-ancha">
-        <a href="img/columnia-entregar.webp"><img src="img/columnia-entregar.webp" width="1280" height="800" loading="lazy" alt="Pantalla de exportación de Columnia, con un aviso de datos personales en la columna email"></a>
+        <a href="img/columnia-entregar.webp"><img src="img/columnia-exportar.webp" width="984" height="600" loading="lazy" alt="Pantalla de exportación de Columnia, con un aviso de datos personales en la columna email"></a>
         <figcaption>Antes de exportar hay que decidir qué hacer con la columna de correos.</figcaption>
       </figure>
       <p>La uso yo y la he probado en Windows 11. Todavía no tiene instalador: hay que compilarla.</p>
     </div>
   </article>
 
-  <article class="fila">
+  <article class="fila" id="remesas">
+    <h2>Remesas del Banco Central</h2>
     <div class="datos">
-      <h2>Remesas del Banco Central</h2>
       <p>2026</p>
       <p>Python, pandas</p>
       <p><a href="https://github.com/BernieJimenez/bcrd_remesas_etl">Código y datos</a></p>
@@ -138,10 +150,10 @@
         <table>
           <thead><tr><th scope="col">En el Excel</th><th scope="col">Corregido</th><th scope="col">Problema</th></tr></thead>
           <tbody>
-            <tr><td><code>"Sept"</code></td><td>2014-09</td><td>El resto de los años dice «Sep»</td></tr>
-            <tr><td><code>"Jun "</code></td><td>2015-06</td><td>Espacio al final</td></tr>
-            <tr><td><code>"2024*"</code></td><td>2024</td><td>Asterisco de cifra revisada</td></tr>
-            <tr><td><code>280155040.64</code></td><td>280.16</td><td>Dice «millones», pero son dólares</td></tr>
+            <tr><td class="mal"><code>"Sept"</code></td><td>2014-09</td><td>El resto de los años dice «Sep»</td></tr>
+            <tr><td class="mal"><code>"Jun "</code></td><td>2015-06</td><td>Espacio al final</td></tr>
+            <tr><td class="mal"><code>"2024*"</code></td><td>2024</td><td>Asterisco de cifra revisada</td></tr>
+            <tr><td class="mal"><code>280155040.64</code></td><td>280.16</td><td>Dice «millones», pero son dólares</td></tr>
           </tbody>
         </table>
       </div>
@@ -149,9 +161,9 @@
     </div>
   </article>
 
-  <article class="fila">
+  <article class="fila" id="ventas">
+    <h2>Ventas de una tienda online</h2>
     <div class="datos">
-      <h2>Ventas de una tienda online</h2>
       <p>2026</p>
       <p>Power BI, DAX, Python</p>
       <p><a href="https://github.com/BernieJimenez/retail-sales-analysis">Código y modelo</a></p>
@@ -163,11 +175,11 @@
         <table class="cifras">
           <thead><tr><th scope="col">Producto</th><th scope="col">Ventas</th><th scope="col">Menos devoluciones</th></tr></thead>
           <tbody lang="en">
-            <tr><td>Paper Craft, Little Birdie</td><td>£168,470</td><td>£0</td></tr>
-            <tr><td>Regency Cakestand 3 Tier</td><td>£142,593</td><td>£132,870</td></tr>
-            <tr><td>White Hanging Heart T-Light Holder</td><td>£100,448</td><td>£93,824</td></tr>
-            <tr><td>Jumbo Bag Red Retrospot</td><td>£85,221</td><td>£83,237</td></tr>
-            <tr><td>Medium Ceramic Top Storage Jar</td><td>£81,417</td><td>£3,937</td></tr>
+            <tr><td>Paper Craft, Little Birdie</td><td>£168,470<i style="--v:1.000"></i></td><td>£0<i style="--v:0.000"></i></td></tr>
+            <tr><td>Regency Cakestand 3 Tier</td><td>£142,593<i style="--v:0.846"></i></td><td>£132,870<i style="--v:0.789"></i></td></tr>
+            <tr><td>White Hanging Heart T-Light Holder</td><td>£100,448<i style="--v:0.596"></i></td><td>£93,824<i style="--v:0.557"></i></td></tr>
+            <tr><td>Jumbo Bag Red Retrospot</td><td>£85,221<i style="--v:0.506"></i></td><td>£83,237<i style="--v:0.494"></i></td></tr>
+            <tr><td>Medium Ceramic Top Storage Jar</td><td>£81,417<i style="--v:0.483"></i></td><td>£3,937<i style="--v:0.023"></i></td></tr>
           </tbody>
         </table>
       </div>
@@ -175,9 +187,9 @@
     </div>
   </article>
 
-  <article class="fila">
+  <article class="fila" id="loto">
+    <h2>Loto + Más</h2>
     <div class="datos">
-      <h2>Loto + Más</h2>
       <p>2026</p>
       <p>Python, NumPy, SciPy</p>
       <p><a href="https://github.com/BernieJimenez/loto-mas">Código y datos</a></p>
@@ -230,7 +242,7 @@
     </div>
   </article>
 
-  <section class="fila">
+  <section class="fila otras">
     <h2>Otras cosas</h2>
     <div>
       <p><a href="https://github.com/BernieJimenez/mi-biblioteca">Mi biblioteca</a>, una aplicación de Windows para llevar la cuenta de las series que sigo. JavaScript, Electron y SQLite.</p>
