@@ -99,6 +99,9 @@ svg { overflow: visible; }
 svg text { font: 14px "Archivo", sans-serif; fill: var(--suave); }
 svg .valor { font-weight: 650; fill: var(--texto); }
 svg rect { fill: var(--barra); }
+svg circle { fill: var(--barra); }
+svg .banda { fill: var(--linea); fill-opacity: .45; }
+.azar { stroke: var(--suave); }
 .guia { stroke: var(--linea); stroke-opacity: .6; }
 .estrecha { display: none; }
 

@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=3">
+<link rel="stylesheet" href="estilos.css?v=4">
 <script src="tema.js?v=3"></script>
 </head>
 <body>
@@ -175,10 +175,65 @@
     </div>
   </article>
 
+  <article class="fila">
+    <div class="datos">
+      <h2>Loto + Más</h2>
+      <p>2026</p>
+      <p>Python, NumPy, SciPy</p>
+      <p><a href="https://github.com/BernieJimenez/loto-mas">Código y datos</a></p>
+    </div>
+    <div>
+      <p>Quería saber si los resultados anteriores de la lotería sirven para predecir el siguiente. Probé 12 métodos con 236 sorteos reales de LEIDSA, usando cada vez solo los sorteos anteriores. Ninguno se distingue del azar.</p>
+      <figure>
+        <figcaption class="titulo">Aciertos medios por jugada de cada método</figcaption>
+        <svg class="ancha" viewBox="0 0 760 336" role="img" aria-label="Aciertos medios de los 12 métodos, entre 0.84 y 0.97. Todos caen dentro de lo que da el azar, entre 0.80 y 1.00.">
+          <rect class="banda" x="218.2" y="0" width="503.6" height="308"/>
+          <path class="azar" d="M470.0 0V308"/>
+          <text x="0" y="21.4">Regresión logística</text><circle cx="650.3" cy="16.5" r="6"/>
+          <text x="0" y="46.4">Frecuencia total</text><circle cx="629.7" cy="41.5" r="6"/>
+          <text x="0" y="71.4">Últimos 20 sorteos</text><circle cx="558.0" cy="66.5" r="6"/>
+          <text x="0" y="96.4">Atraso</text><circle cx="537.7" cy="91.5" r="6"/>
+          <text x="0" y="121.4">Últimos 50 sorteos</text><circle cx="527.3" cy="116.5" r="6"/>
+          <text x="0" y="146.4">Media reciente</text><circle cx="486.4" cy="141.5" r="6"/>
+          <text x="0" y="171.4">Atraso relativo</text><circle cx="465.9" cy="166.5" r="6"/>
+          <text x="0" y="196.4">Pares frecuentes</text><circle cx="455.7" cy="191.5" r="6"/>
+          <text x="0" y="221.4">Repetir el último</text><circle cx="455.7" cy="216.5" r="6"/>
+          <text x="0" y="246.4">Números fríos</text><circle cx="394.1" cy="241.5" r="6"/>
+          <text x="0" y="271.4">Cadena de Markov</text><circle cx="353.3" cy="266.5" r="6"/>
+          <text x="0" y="296.4">Riesgo por atraso</text><circle cx="322.6" cy="291.5" r="6"/>
+          <text x="228.3" y="329" text-anchor="middle">0.8</text>
+          <text x="470.0" y="329" text-anchor="middle">0.9</text>
+          <text x="711.7" y="329" text-anchor="middle">1.0</text>
+        </svg>
+        <svg class="estrecha" viewBox="0 0 340 308" role="img" aria-label="Aciertos medios de los 12 métodos, entre 0.84 y 0.97. Todos caen dentro de lo que da el azar, entre 0.80 y 1.00.">
+          <rect class="banda" x="142.0" y="0" width="184.1" height="284"/>
+          <path class="azar" d="M234.0 0V284"/>
+          <text x="0" y="19.7">Regresión logística</text><circle cx="299.9" cy="15.5" r="5"/>
+          <text x="0" y="42.7">Frecuencia total</text><circle cx="292.4" cy="38.5" r="5"/>
+          <text x="0" y="65.7">Últimos 20 sorteos</text><circle cx="266.2" cy="61.5" r="5"/>
+          <text x="0" y="88.7">Atraso</text><circle cx="258.7" cy="84.5" r="5"/>
+          <text x="0" y="111.7">Últimos 50 sorteos</text><circle cx="254.9" cy="107.5" r="5"/>
+          <text x="0" y="134.7">Media reciente</text><circle cx="240.0" cy="130.5" r="5"/>
+          <text x="0" y="157.7">Atraso relativo</text><circle cx="232.5" cy="153.5" r="5"/>
+          <text x="0" y="180.7">Pares frecuentes</text><circle cx="228.8" cy="176.5" r="5"/>
+          <text x="0" y="203.7">Repetir el último</text><circle cx="228.8" cy="199.5" r="5"/>
+          <text x="0" y="226.7">Números fríos</text><circle cx="206.3" cy="222.5" r="5"/>
+          <text x="0" y="249.7">Cadena de Markov</text><circle cx="191.3" cy="245.5" r="5"/>
+          <text x="0" y="272.7">Riesgo por atraso</text><circle cx="180.1" cy="268.5" r="5"/>
+          <text x="145.7" y="302" text-anchor="middle">0.8</text>
+          <text x="234.0" y="302" text-anchor="middle">0.9</text>
+          <text x="322.3" y="302" text-anchor="middle">1.0</text>
+        </svg>
+        <figcaption>La línea es lo esperado por azar (0.9 de 6). La franja, lo que da el azar el 95 % de las veces.</figcaption>
+      </figure>
+      <p>Tampoco encontré señales de que los sorteos no sean aleatorios, aunque con estos datos solo se verían sesgos grandes. Lo que sí se puede calcular es el costo: de cada RD$100 jugados en Loto vuelven unos RD$20 en promedio, con un acumulado de RD$20 millones.</p>
+    </div>
+  </article>
+
   <section class="fila">
     <h2>Otras cosas</h2>
     <div>
-      <p><a href="https://github.com/BernieJimenez/Mi_Tracker">Mi Tracker</a>, una página en JavaScript para llevar la cuenta de anime y manga.</p>
+      <p><a href="https://github.com/BernieJimenez/mi-biblioteca">Mi biblioteca</a>, una aplicación de Windows para llevar la cuenta de las series que sigo. JavaScript, Electron y SQLite.</p>
       <p>Cursos de Udemy: <a href="https://www.udemy.com/certificate/UC-0cae0796-143d-45ce-87b2-225ec5395372/">SQL Server</a>, <a href="https://www.udemy.com/certificate/UC-94ecddcb-c065-4e05-8cc1-571737ff5403/">Excel y Power BI</a> y <a href="https://www.udemy.com/certificate/UC-b2a49b85-fdce-4f26-b324-8bd9e41b6617/">Python para ciencia de datos</a>.</p>
     </div>
   </section>
