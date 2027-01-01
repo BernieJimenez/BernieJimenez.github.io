@@ -13,12 +13,17 @@
 <meta property="og:url" content="https://berniejimenez.github.io/">
 <meta property="og:image" content="https://berniejimenez.github.io/img/compartir.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
+<script src="tema.js"></script>
 </head>
 <body>
 <header class="fila">
+  <button id="tema" type="button" hidden>Modo oscuro</button>
   <h1>Bernie Jimenez</h1>
   <div>
     <p class="intro">Soy analista de datos y vivo en Santo Domingo. Trabajo sobre todo con Python, SQL Server y Power BI. También desarrollo Columnia, una aplicación de escritorio para limpiar archivos de datos.</p>
@@ -36,12 +41,19 @@
       <p><a href="https://github.com/BernieJimenez/Columnia">Código</a><br><a href="https://github.com/BernieJimenez/Columnia/blob/master/docs/explanation/local-first-architecture.md">Cómo está construida</a></p>
     </div>
     <div>
-      <p>Abre un CSV o un Excel, muestra qué hay por corregir y aplica solo los cambios que aceptas. El archivo original no se modifica. Todo ocurre en el equipo, así que sirve para datos que no se pueden subir a internet.</p>
+      <p>Abre un CSV o un Excel, muestra qué hay por corregir y aplica solo los cambios que aceptas. El archivo original no se modifica. Funciona sin conexión ni cuenta, así que sirve para datos que no se pueden subir a internet.</p>
       <figure>
-        <a href="img/columnia-limpiar.webp"><img src="img/columnia-limpiar.webp" width="1280" height="800" alt="Pantalla de Columnia con cinco correcciones propuestas para ventas.csv y una tabla con las celdas que cambian"></a>
-        <figcaption>El paso Limpiar, con un archivo de prueba. En amarillo, las celdas que van a cambiar.</figcaption>
+        <a href="img/columnia-limpiar.webp"><picture>
+          <source media="(max-width: 34rem)" srcset="img/columnia-limpiar-movil.webp" width="414" height="576">
+          <img src="img/columnia-limpiar.webp" width="1280" height="800" alt="Pantalla de Columnia con cinco correcciones propuestas para el archivo ventas.csv">
+        </picture></a>
+        <figcaption>El paso Limpiar, con un archivo de prueba. La imagen se puede abrir entera.</figcaption>
       </figure>
       <p>Al exportar puede escribir un archivo, preparar un modelo para Power BI o cargar en SQL Server, y avisa si detecta datos personales.</p>
+      <figure class="solo-ancha">
+        <a href="img/columnia-entregar.webp"><img src="img/columnia-entregar.webp" width="1280" height="800" loading="lazy" alt="Pantalla de exportación de Columnia, con un aviso de datos personales en la columna email"></a>
+        <figcaption>Antes de exportar hay que decidir qué hacer con la columna de correos.</figcaption>
+      </figure>
       <p>La uso yo y la he probado en Windows 11. Todavía no tiene instalador: hay que compilarla.</p>
     </div>
   </article>
@@ -57,33 +69,64 @@
       <p>El Banco Central publica las remesas en varios Excel pensados para leerse, no para analizarse. Este proceso los convierte en tablas y comprueba que la suma de los meses coincida con el total oficial de cada año.</p>
       <figure>
         <figcaption class="titulo">Remesas recibidas por año, en miles de millones de US$</figcaption>
-        <svg viewBox="0 0 720 300" role="img" aria-label="Las remesas pasaron de 3.7 mil millones de dólares en 2010 a 11.9 mil millones en 2025, con una sola bajada, en 2022.">
-            <path class="guia" d="M34 262H720"/><text x="24" y="267" text-anchor="end">0</text>
-            <path class="guia" d="M34 184H720"/><text x="24" y="189" text-anchor="end">4</text>
-            <path class="guia" d="M34 106H720"/><text x="24" y="111" text-anchor="end">8</text>
-            <path class="guia" d="M34 28H720"/><text x="24" y="33" text-anchor="end">12</text>
-            <rect x="40.9" y="190.2" width="29.2" height="71.8"/>
-            <text x="55.4" y="284" text-anchor="middle">2010</text>
-            <rect x="83.7" y="183.8" width="29.2" height="78.2"/>
-            <rect x="126.6" y="183.0" width="29.2" height="79.0"/>
-            <rect x="169.5" y="178.9" width="29.2" height="83.1"/>
-            <rect x="212.4" y="172.9" width="29.2" height="89.1"/>
-            <rect x="255.2" y="165.3" width="29.2" height="96.7"/>
-            <text x="269.8" y="284" text-anchor="middle">2015</text>
-            <rect x="298.1" y="159.4" width="29.2" height="102.6"/>
-            <rect x="341.0" y="146.8" width="29.2" height="115.2"/>
-            <rect x="383.9" y="135.4" width="29.2" height="126.6"/>
-            <rect x="426.7" y="123.7" width="29.2" height="138.3"/>
-            <rect x="469.6" y="101.7" width="29.2" height="160.3"/>
-            <text x="484.2" y="284" text-anchor="middle">2020</text>
-            <rect x="512.5" y="59.2" width="29.2" height="202.8"/>
-            <rect x="555.4" y="69.7" width="29.2" height="192.3"/>
-            <rect x="598.2" y="63.9" width="29.2" height="198.1"/>
-            <rect x="641.1" y="50.2" width="29.2" height="211.8"/>
-            <rect x="684.0" y="30.5" width="29.2" height="231.5"/>
-            <text x="698.6" y="284" text-anchor="middle">2025</text>
-            <text class="valor" x="698.6" y="22.5" text-anchor="middle">11.9</text>
-          </svg>
+        <svg class="ancha" viewBox="0 0 760 318" role="img" aria-label="Las remesas pasaron de 3.7 mil millones de dólares en 2010 a 11.9 mil millones en 2025, con una sola bajada, en 2022.">
+          <path class="guia" d="M30 290H760"/><text x="22" y="294.9" text-anchor="end">0</text>
+          <path class="guia" d="M30 204H760"/><text x="22" y="208.9" text-anchor="end">4</text>
+          <path class="guia" d="M30 118H760"/><text x="22" y="122.9" text-anchor="end">8</text>
+          <path class="guia" d="M30 32H760"/><text x="22" y="36.9" text-anchor="end">12</text>
+          <rect x="37.3" y="210.9" width="31.0" height="79.1"/>
+          <text x="52.8" y="312.4" text-anchor="middle">2010</text>
+          <text class="valor" x="52.8" y="203.9" text-anchor="middle">3.7</text>
+          <rect x="82.9" y="203.8" width="31.0" height="86.2"/>
+          <rect x="128.6" y="202.9" width="31.0" height="87.1"/>
+          <rect x="174.2" y="198.4" width="31.0" height="91.6"/>
+          <rect x="219.8" y="191.7" width="31.0" height="98.3"/>
+          <rect x="265.4" y="183.4" width="31.0" height="106.6"/>
+          <text x="280.9" y="312.4" text-anchor="middle">2015</text>
+          <rect x="311.1" y="176.9" width="31.0" height="113.1"/>
+          <rect x="356.7" y="162.9" width="31.0" height="127.1"/>
+          <rect x="402.3" y="150.5" width="31.0" height="139.5"/>
+          <rect x="447.9" y="137.6" width="31.0" height="152.4"/>
+          <rect x="493.6" y="113.3" width="31.0" height="176.7"/>
+          <text x="509.1" y="312.4" text-anchor="middle">2020</text>
+          <rect x="539.2" y="66.4" width="31.0" height="223.6"/>
+          <text class="valor" x="554.7" y="59.4" text-anchor="middle">10.4</text>
+          <rect x="584.8" y="78.0" width="31.0" height="212.0"/>
+          <rect x="630.4" y="71.6" width="31.0" height="218.4"/>
+          <rect x="676.0" y="56.5" width="31.0" height="233.5"/>
+          <rect x="721.7" y="34.8" width="31.0" height="255.2"/>
+          <text x="737.2" y="312.4" text-anchor="middle">2025</text>
+          <text class="valor" x="737.2" y="27.8" text-anchor="middle">11.9</text>
+        </svg>
+        <svg class="estrecha" viewBox="0 0 340 246" role="img" aria-label="Las remesas pasaron de 3.7 mil millones de dólares en 2010 a 11.9 mil millones en 2025, con una sola bajada, en 2022.">
+          <path class="guia" d="M24 222H340"/><text x="16" y="226.2" text-anchor="end">0</text>
+          <path class="guia" d="M24 156H340"/><text x="16" y="160.2" text-anchor="end">4</text>
+          <path class="guia" d="M24 90H340"/><text x="16" y="94.2" text-anchor="end">8</text>
+          <path class="guia" d="M24 24H340"/><text x="16" y="28.2" text-anchor="end">12</text>
+          <rect x="27.2" y="161.3" width="13.4" height="60.7"/>
+          <text x="33.9" y="241.2" text-anchor="middle">2010</text>
+          <text class="valor" x="33.9" y="154.3" text-anchor="middle">3.7</text>
+          <rect x="46.9" y="155.8" width="13.4" height="66.2"/>
+          <rect x="66.7" y="155.2" width="13.4" height="66.8"/>
+          <rect x="86.4" y="151.7" width="13.4" height="70.3"/>
+          <rect x="106.2" y="146.6" width="13.4" height="75.4"/>
+          <rect x="125.9" y="140.2" width="13.4" height="81.8"/>
+          <text x="132.6" y="241.2" text-anchor="middle">2015</text>
+          <rect x="145.7" y="135.2" width="13.4" height="86.8"/>
+          <rect x="165.4" y="124.5" width="13.4" height="97.5"/>
+          <rect x="185.2" y="114.9" width="13.4" height="107.1"/>
+          <rect x="204.9" y="105.0" width="13.4" height="117.0"/>
+          <rect x="224.7" y="86.4" width="13.4" height="135.6"/>
+          <text x="231.4" y="241.2" text-anchor="middle">2020</text>
+          <rect x="244.4" y="50.4" width="13.4" height="171.6"/>
+          <text class="valor" x="251.1" y="43.4" text-anchor="middle">10.4</text>
+          <rect x="264.2" y="59.3" width="13.4" height="162.7"/>
+          <rect x="283.9" y="54.4" width="13.4" height="167.6"/>
+          <rect x="303.7" y="42.8" width="13.4" height="179.2"/>
+          <rect x="323.4" y="26.1" width="13.4" height="195.9"/>
+          <text x="330.1" y="241.2" text-anchor="middle">2025</text>
+          <text class="valor" x="330.1" y="19.1" text-anchor="middle">11.9</text>
+        </svg>
         <figcaption>Fuente: BCRD. Cifras preliminares desde 2024.</figcaption>
       </figure>
       <p>En 2025 entraron US$ 11,866 millones, un 9.3 % más que el año anterior. En pesos fue un 13.6 % más, porque el dólar también subió.</p>
@@ -137,5 +180,10 @@
     </div>
   </section>
 </main>
+
+<footer>
+  <p><a href="mailto:berniejimenez493@gmail.com">Escríbeme</a> si quieres hablar de un puesto o de algún proyecto.</p>
+  <p>El <a href="https://github.com/BernieJimenez/BernieJimenez.github.io">código de esta página</a> también es público.</p>
+</footer>
 </body>
 </html>
