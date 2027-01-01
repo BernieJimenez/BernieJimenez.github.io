@@ -10,7 +10,10 @@ const esOscuro = () => (raiz.dataset.tema ? raiz.dataset.tema === 'oscuro' : sis
 document.addEventListener('DOMContentLoaded', () => {
   const boton = document.getElementById('tema');
   const pintar = () => {
-    boton.textContent = esOscuro() ? 'Modo claro' : 'Modo oscuro';
+    const destino = esOscuro() ? 'claro' : 'oscuro';
+    boton.dataset.destino = destino;
+    boton.title = `Cambiar a modo ${destino}`;
+    boton.setAttribute('aria-label', boton.title);
     if (raiz.dataset.tema) {
       const fondo = getComputedStyle(document.body).backgroundColor;
       for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = fondo;

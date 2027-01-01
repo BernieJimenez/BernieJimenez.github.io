@@ -61,7 +61,7 @@ body {
 :focus-visible { outline: 2px solid var(--enlace); outline-offset: 3px; }
 
 h1, h2 { margin: 0; letter-spacing: -.01em; text-wrap: balance; }
-h1 { padding-right: 8rem; font-size: 1.75rem; line-height: 1.15; font-weight: 700; }
+h1 { padding-right: 3rem; font-size: 1.75rem; line-height: 1.15; font-weight: 700; }
 h2 { font-size: 1.375rem; line-height: 1.25; font-weight: 680; }
 p { margin: 0 0 1rem; max-width: 42rem; text-wrap: pretty; }
 a { color: var(--enlace); text-underline-offset: .18em; text-decoration-thickness: 1px; }
@@ -69,19 +69,18 @@ a:hover { color: var(--enlace-vivo); text-decoration-thickness: 2px; }
 
 #tema {
   position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  min-height: 2.5rem;
-  padding: 0;
+  top: 1.1rem;
+  right: .6rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: .65rem;
   border: 0;
   background: none;
   color: var(--suave);
-  font: inherit;
-  font-size: .9375rem;
-  text-decoration: underline 1px;
-  text-underline-offset: .18em;
   cursor: pointer;
 }
+#tema svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#tema[data-destino="claro"] .luna, #tema[data-destino="oscuro"] .sol { display: none; }
 #tema:hover { color: var(--texto); }
 
 .fila { padding-block: 2.75rem; border-top: 1px solid var(--linea); }
@@ -121,7 +120,7 @@ footer p { margin-bottom: .35rem; }
 }
 @media (min-width: 56rem) {
   body { padding: 4rem 2rem 5rem; }
-  #tema { top: 1.25rem; right: 2rem; }
+  #tema { top: 1.25rem; right: 1.35rem; }
   h1 { padding: 0; font-size: 2.5rem; line-height: 1.02; letter-spacing: -.025em; }
   .fila { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 4rem; padding-block: 3.5rem; }
   header.fila { padding-top: 1.5rem; }
