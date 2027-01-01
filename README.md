@@ -1,0 +1,5 @@
+# berniejimenez.github.io
+
+Mi portafolio. HTML y CSS, sin JavaScript, dependencias ni compilación: abre `index.html` o sirve la carpeta con cualquier servidor estático.
+
+Las cifras salen de [bcrd_remesas_etl](https://github.com/BernieJimenez/bcrd_remesas_etl) y [retail-sales-analysis](https://github.com/BernieJimenez/retail-sales-analysis). La tipografía es [Archivo](https://github.com/Omnibus-Type/Archivo), con licencia OFL.

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bernie Jimenez, analista de datos</title>
+<meta name="description" content="Portafolio de Bernie Jimenez, analista de datos en Santo Domingo. Proyectos con Python, SQL Server, Power BI y Rust.">
+<link rel="canonical" href="https://berniejimenez.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_DO">
+<meta property="og:title" content="Bernie Jimenez, analista de datos">
+<meta property="og:description" content="Proyectos con Python, SQL Server, Power BI y Rust.">
+<meta property="og:url" content="https://berniejimenez.github.io/">
+<meta property="og:image" content="https://berniejimenez.github.io/img/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="fila">
+  <h1>Bernie Jimenez</h1>
+  <div>
+    <p class="intro">Soy analista de datos y vivo en Santo Domingo. Trabajo sobre todo con Python, SQL Server y Power BI. También desarrollo Columnia, una aplicación de escritorio para limpiar archivos de datos.</p>
+    <p>Estudio Ingeniería en Sistemas y Computación en la Universidad Dominicana O&amp;M. Estoy abierto a ofertas de análisis de datos y BI.</p>
+    <p><a href="mailto:berniejimenez493@gmail.com">berniejimenez493@gmail.com</a><br><a href="https://github.com/BernieJimenez">github.com/BernieJimenez</a></p>
+  </div>
+</header>
+
+<main>
+  <article class="fila">
+    <div class="datos">
+      <h2>Columnia</h2>
+      <p>2026, en desarrollo</p>
+      <p>Rust, Tauri, React, TypeScript, Polars, DuckDB</p>
+      <p><a href="https://github.com/BernieJimenez/Columnia">Código</a><br><a href="https://github.com/BernieJimenez/Columnia/blob/master/docs/explanation/local-first-architecture.md">Cómo está construida</a></p>
+    </div>
+    <div>
+      <p>Abre un CSV o un Excel, muestra qué hay por corregir y aplica solo los cambios que aceptas. El archivo original no se modifica. Todo ocurre en el equipo, así que sirve para datos que no se pueden subir a internet.</p>
+      <figure>
+        <a href="img/columnia-limpiar.webp"><img src="img/columnia-limpiar.webp" width="1280" height="800" alt="Pantalla de Columnia con cinco correcciones propuestas para ventas.csv y una tabla con las celdas que cambian"></a>
+        <figcaption>El paso Limpiar, con un archivo de prueba. En amarillo, las celdas que van a cambiar.</figcaption>
+      </figure>
+      <p>Al exportar puede escribir un archivo, preparar un modelo para Power BI o cargar en SQL Server, y avisa si detecta datos personales.</p>
+      <p>La uso yo y la he probado en Windows 11. Todavía no tiene instalador: hay que compilarla.</p>
+    </div>
+  </article>
+
+  <article class="fila">
+    <div class="datos">
+      <h2>Remesas del Banco Central</h2>
+      <p>2026</p>
+      <p>Python, pandas</p>
+      <p><a href="https://github.com/BernieJimenez/bcrd_remesas_etl">Código y datos</a></p>
+    </div>
+    <div>
+      <p>El Banco Central publica las remesas en varios Excel pensados para leerse, no para analizarse. Este proceso los convierte en tablas y comprueba que la suma de los meses coincida con el total oficial de cada año.</p>
+      <figure>
+        <figcaption class="titulo">Remesas recibidas por año, en miles de millones de US$</figcaption>
+        <svg viewBox="0 0 720 300" role="img" aria-label="Las remesas pasaron de 3.7 mil millones de dólares en 2010 a 11.9 mil millones en 2025, con una sola bajada, en 2022.">
+            <path class="guia" d="M34 262H720"/><text x="24" y="267" text-anchor="end">0</text>
+            <path class="guia" d="M34 184H720"/><text x="24" y="189" text-anchor="end">4</text>
+            <path class="guia" d="M34 106H720"/><text x="24" y="111" text-anchor="end">8</text>
+            <path class="guia" d="M34 28H720"/><text x="24" y="33" text-anchor="end">12</text>
+            <rect x="40.9" y="190.2" width="29.2" height="71.8"/>
+            <text x="55.4" y="284" text-anchor="middle">2010</text>
+            <rect x="83.7" y="183.8" width="29.2" height="78.2"/>
+            <rect x="126.6" y="183.0" width="29.2" height="79.0"/>
+            <rect x="169.5" y="178.9" width="29.2" height="83.1"/>
+            <rect x="212.4" y="172.9" width="29.2" height="89.1"/>
+            <rect x="255.2" y="165.3" width="29.2" height="96.7"/>
+            <text x="269.8" y="284" text-anchor="middle">2015</text>
+            <rect x="298.1" y="159.4" width="29.2" height="102.6"/>
+            <rect x="341.0" y="146.8" width="29.2" height="115.2"/>
+            <rect x="383.9" y="135.4" width="29.2" height="126.6"/>
+            <rect x="426.7" y="123.7" width="29.2" height="138.3"/>
+            <rect x="469.6" y="101.7" width="29.2" height="160.3"/>
+            <text x="484.2" y="284" text-anchor="middle">2020</text>
+            <rect x="512.5" y="59.2" width="29.2" height="202.8"/>
+            <rect x="555.4" y="69.7" width="29.2" height="192.3"/>
+            <rect x="598.2" y="63.9" width="29.2" height="198.1"/>
+            <rect x="641.1" y="50.2" width="29.2" height="211.8"/>
+            <rect x="684.0" y="30.5" width="29.2" height="231.5"/>
+            <text x="698.6" y="284" text-anchor="middle">2025</text>
+            <text class="valor" x="698.6" y="22.5" text-anchor="middle">11.9</text>
+          </svg>
+        <figcaption>Fuente: BCRD. Cifras preliminares desde 2024.</figcaption>
+      </figure>
+      <p>En 2025 entraron US$ 11,866 millones, un 9.3 % más que el año anterior. En pesos fue un 13.6 % más, porque el dólar también subió.</p>
+      <p>Las celdas traen detalles como estos:</p>
+      <div class="tabla">
+        <table>
+          <thead><tr><th scope="col">En el Excel</th><th scope="col">Corregido</th><th scope="col">Problema</th></tr></thead>
+          <tbody>
+            <tr><td><code>"Sept"</code></td><td>2014-09</td><td>El resto de los años dice «Sep»</td></tr>
+            <tr><td><code>"Jun "</code></td><td>2015-06</td><td>Espacio al final</td></tr>
+            <tr><td><code>"2024*"</code></td><td>2024</td><td>Asterisco de cifra revisada</td></tr>
+            <tr><td><code>280155040.64</code></td><td>280.16</td><td>Dice «millones», pero son dólares</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Los dos primeros hacían desaparecer un mes entero de la tasa de cambio sin dar ningún error.</p>
+    </div>
+  </article>
+
+  <article class="fila">
+    <div class="datos">
+      <h2>Ventas de una tienda online</h2>
+      <p>2026</p>
+      <p>Power BI, DAX, Python</p>
+      <p><a href="https://github.com/BernieJimenez/retail-sales-analysis">Código y modelo</a></p>
+    </div>
+    <div>
+      <p>Trece meses de ventas de un mayorista británico, del repositorio público de la UCI. Es un modelo de Power BI con 40 medidas, más la limpieza en Python.</p>
+      <p>Al principio, el producto con más ventas era un pedido de 80,995 unidades que se canceló 12 minutos después. Con el quinto pasaba casi lo mismo. Por eso las devoluciones van en una tabla aparte:</p>
+      <div class="tabla">
+        <table class="cifras">
+          <thead><tr><th scope="col">Producto</th><th scope="col">Ventas</th><th scope="col">Menos devoluciones</th></tr></thead>
+          <tbody lang="en">
+            <tr><td>Paper Craft, Little Birdie</td><td>£168,470</td><td>£0</td></tr>
+            <tr><td>Regency Cakestand 3 Tier</td><td>£142,593</td><td>£132,870</td></tr>
+            <tr><td>White Hanging Heart T-Light Holder</td><td>£100,448</td><td>£93,824</td></tr>
+            <tr><td>Jumbo Bag Red Retrospot</td><td>£85,221</td><td>£83,237</td></tr>
+            <tr><td>Medium Ceramic Top Storage Jar</td><td>£81,417</td><td>£3,937</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Otro dato que conviene mirar: el 10 % de los clientes hace el 61 % de las ventas brutas.</p>
+    </div>
+  </article>
+
+  <section class="fila">
+    <h2>Otras cosas</h2>
+    <div>
+      <p><a href="https://github.com/BernieJimenez/Mi_Tracker">Mi Tracker</a>, una página en JavaScript para llevar la cuenta de anime y manga.</p>
+      <p>Cursos de Udemy: <a href="https://www.udemy.com/certificate/UC-0cae0796-143d-45ce-87b2-225ec5395372/">SQL Server</a>, <a href="https://www.udemy.com/certificate/UC-94ecddcb-c065-4e05-8cc1-571737ff5403/">Excel y Power BI</a> y <a href="https://www.udemy.com/certificate/UC-b2a49b85-fdce-4f26-b324-8bd9e41b6617/">Python para ciencia de datos</a>.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
