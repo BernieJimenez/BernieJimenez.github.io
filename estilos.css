@@ -2,7 +2,6 @@
   font-family: "Archivo";
   src: url("fonts/archivo.woff2") format("woff2");
   font-weight: 100 900;
-  font-stretch: 62% 125%;
   font-display: swap;
 }
 
@@ -64,7 +63,7 @@ body {
 :focus-visible { outline: 2px solid var(--enlace); outline-offset: 3px; }
 
 h1, h2 { margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(3.25rem, 1.9rem + 5.6vw, 6rem); line-height: .95; font-weight: 740; letter-spacing: -.038em; }
+h1 { font-size: min(18vw, clamp(3.25rem, 1.9rem + 5.6vw, 6rem)); line-height: .95; font-weight: 740; letter-spacing: -.038em; }
 h2 { font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.375rem); line-height: 1.1; font-weight: 700; letter-spacing: -.022em; }
 p { margin: 0 0 1rem; max-width: 42rem; text-wrap: pretty; }
 a { color: var(--enlace); text-underline-offset: .18em; text-decoration-thickness: 1px; }
@@ -89,7 +88,7 @@ a:hover { color: var(--enlace-vivo); text-decoration-thickness: 2px; }
 header { padding-top: 4.5rem; }
 .presentacion { margin-top: 2rem; }
 .presentacion p:last-child { margin-bottom: 0; }
-.contacto { margin-top: 1.5rem; }
+.contacto { margin-top: 1.5rem; overflow-wrap: anywhere; }
 .intro { font-size: 1.3125rem; line-height: 1.42; }
 
 .indice { margin: 3.5rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--texto); }
@@ -108,9 +107,10 @@ nav + .fila { border: 0; }
 .datos p { margin: 0 0 .4rem; font-size: .9375rem; line-height: 1.5; color: var(--suave); }
 
 figure { margin: 1.75rem 0; }
+figure a { display: block; }
 img, svg { display: block; width: 100%; height: auto; }
 img { border: 1px solid var(--linea); filter: brightness(var(--imagen)); }
-figcaption { margin-top: .65rem; font-size: .9375rem; line-height: 1.45; color: var(--suave); }
+figcaption, .pie { max-width: none; margin: .65rem 0 0; font-size: .9375rem; line-height: 1.45; color: var(--suave); }
 .titulo { margin: 0 0 1rem; color: var(--texto); font-weight: 600; }
 svg { overflow: visible; }
 svg text { font: 14px "Archivo", sans-serif; fill: var(--suave); }
@@ -130,6 +130,8 @@ td { font-variant-numeric: tabular-nums; }
 code { font: .875rem Consolas, Menlo, monospace; white-space: pre; }
 .mal code { color: var(--error); }
 .cifras :is(th, td):not(:first-child) { width: 28%; padding-right: 0; padding-left: 1rem; text-align: right; }
+/* Sin este píxel el texto se sale una fracción y la tabla queda como parada de tabulador sin nada que desplazar. */
+.cifras th:last-child { padding-right: 1px; }
 .cifras i { display: block; height: .45rem; margin-top: .3rem; background: var(--barra); width: calc(100% * var(--v)); }
 .cifras :is(th, td):not(:first-child) { text-align: left; }
 
@@ -140,6 +142,14 @@ footer p { margin-bottom: .35rem; }
   .ancha, .solo-ancha { display: none; }
   .estrecha { display: block; }
   svg text { font-size: 12px; }
+}
+/* Los gráficos se reducen con la pantalla; el texto compensa para no bajar de 11 px. */
+@media (min-width: 34.01rem) and (max-width: 44rem) {
+  svg text { font-size: 17px; }
+}
+@media (max-width: 22rem) {
+  svg text { font-size: 14px; }
+  .cifras :is(th, td):not(:first-child) { padding-left: .75rem; }
 }
 @media (min-width: 56rem) {
   body { padding: 2rem 2rem 5rem; }
@@ -161,5 +171,7 @@ footer p { margin-bottom: .35rem; }
   :root { --fondo: #fff !important; --texto: #000 !important; --suave: #444 !important; --linea: #bbb !important; --enlace: #1f4e9c !important; --barra: #1f4e9c !important; --error: #a8321c !important; --imagen: 1 !important; }
   body { padding: 0; font-size: 10pt; }
   #tema { display: none; }
-  figure, table { break-inside: avoid; }
+  figure, table, .datos { break-inside: avoid; }
+  h2, .datos { break-after: avoid; }
+  .cifras i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
